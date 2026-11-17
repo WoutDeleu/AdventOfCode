@@ -22,6 +22,7 @@ fi
 YEAR=$1
 DAY=$2
 FETCH_INPUT=false
+PUZZLE_TITLE=""
 
 # Check for --fetch flag
 if [ $# -eq 3 ] && [ "$3" == "--fetch" ]; then
@@ -39,30 +40,6 @@ echo -e "${YELLOW}Creating directories...${NC}"
 mkdir -p "$SRC_DIR"
 mkdir -p "$TEST_DIR"
 mkdir -p "$CHALLENGE_DIR"
-
-# Generate source file from template
-SRC_FILE="$SRC_DIR/Main.java"
-if [ -f "$SRC_FILE" ]; then
-    echo -e "${YELLOW}Warning: $SRC_FILE already exists, skipping...${NC}"
-else
-    echo -e "${YELLOW}Creating $SRC_FILE...${NC}"
-    sed -e "s/{{YEAR}}/$YEAR/g" \
-        -e "s/{{DAY}}/$DAY/g" \
-        templates/Day.java.template > "$SRC_FILE"
-    echo -e "${GREEN}✓ Created $SRC_FILE${NC}"
-fi
-
-# Generate test file from template
-TEST_FILE="$TEST_DIR/MainTest.java"
-if [ -f "$TEST_FILE" ]; then
-    echo -e "${YELLOW}Warning: $TEST_FILE already exists, skipping...${NC}"
-else
-    echo -e "${YELLOW}Creating $TEST_FILE...${NC}"
-    sed -e "s/{{YEAR}}/$YEAR/g" \
-        -e "s/{{DAY}}/$DAY/g" \
-        templates/DayTest.java.template > "$TEST_FILE"
-    echo -e "${GREEN}✓ Created $TEST_FILE${NC}"
-fi
 
 # Handle input files
 INPUT_FILE="$SRC_DIR/input"
@@ -221,6 +198,7 @@ if [ "$FETCH_INPUT" == true ]; then
         "https://adventofcode.com/$YEAR/day/$DAY" 2>&1)
 
     if [ "$HTTP_CODE" -eq 200 ] && [ -s "$TEMP_HTML" ]; then
+        PUZZLE_TITLE=$(sed -n 's/.*<h2>--- Day [0-9][0-9]*: \(.*\) ---<\/h2>.*/\1/p' "$TEMP_HTML" | head -1)
         # Extract the main article content and convert to markdown-ish format
         {
             echo "# Advent of Code $YEAR - Day $DAY"
@@ -300,6 +278,48 @@ else
     fi
 fi
 
+if [ -z "$PUZZLE_TITLE" ] && [ -f "$README_FILE" ]; then
+    PUZZLE_TITLE=$(sed -n 's/^## --- Day [0-9][0-9]*: \(.*\) ---$/\1/p' "$README_FILE" | head -1)
+fi
+if [ -z "$PUZZLE_TITLE" ]; then
+    if ! read -r -p "Puzzle title (e.g. Historian Hysteria): " PUZZLE_TITLE; then
+        echo -e "${RED}Error: a puzzle title is required to name the Java classes.${NC}" >&2
+        exit 1
+    fi
+fi
+
+CLASS_NAME=$(printf '%s\n' "$PUZZLE_TITLE" | LC_ALL=C awk '{
+    gsub(/[^a-zA-Z0-9 ]/, " ")
+    for (i = 1; i <= NF; i++) {
+        printf "%s%s", toupper(substr($i, 1, 1)), substr($i, 2)
+    }
+}')
+if [[ ! "$CLASS_NAME" =~ ^[A-Za-z][A-Za-z0-9]*$ ]]; then
+    echo -e "${RED}Error: the puzzle title must produce a Java class name starting with a letter.${NC}" >&2
+    exit 1
+fi
+
+SRC_FILE="$SRC_DIR/$CLASS_NAME.java"
+TEST_FILE="$TEST_DIR/${CLASS_NAME}Test.java"
+for KIND in source test; do
+    if [ "$KIND" = source ]; then
+        FILE="$SRC_FILE"
+        TEMPLATE="templates/Day.java.template"
+    else
+        FILE="$TEST_FILE"
+        TEMPLATE="templates/DayTest.java.template"
+    fi
+    if [ -f "$FILE" ]; then
+        echo -e "${YELLOW}Warning: $FILE already exists, skipping...${NC}"
+    else
+        sed -e "s/{{YEAR}}/$YEAR/g" \
+            -e "s/{{DAY}}/$DAY/g" \
+            -e "s/{{CLASS_NAME}}/$CLASS_NAME/g" \
+            "$TEMPLATE" > "$FILE"
+        echo -e "${GREEN}✓ Created $FILE${NC}"
+    fi
+done
+
 echo ""
 echo -e "${GREEN}========================================${NC}"
 echo -e "${GREEN}Setup complete! 🎄${NC}"
@@ -320,6 +340,6 @@ if [ "$FETCH_INPUT" == false ]; then
     echo "   Or run: ./setup-day.sh $YEAR $DAY --fetch"
 fi
 echo "3. Edit solution: $SRC_FILE"
-echo "4. Run tests: mvn test -Dtest=year$YEAR.Day$DAY.MainTest"
-echo "5. Run: mvn exec:java -Dexec.mainClass=\"year$YEAR.Day$DAY.Main\""
+echo "4. Run tests: mvn test -Dtest=year$YEAR.Day$DAY.${CLASS_NAME}Test"
+echo "5. Run: mvn exec:java -Dexec.mainClass=\"year$YEAR.Day$DAY.$CLASS_NAME\""
 echo ""

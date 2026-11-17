@@ -3,7 +3,7 @@ package year{{YEAR}}.Day{{DAY}};
 import utils.InputReader;
 import java.util.List;
 
-public class Main {
+public class {{CLASS_NAME}} {
     public static void main(String[] args) {
         var input = InputReader.readLines({{YEAR}}, {{DAY}});
 

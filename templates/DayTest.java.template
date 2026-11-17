@@ -1,17 +1,15 @@
 package year{{YEAR}}.Day{{DAY}};
 
-import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import utils.InputReader;
 
 import static org.junit.Assert.*;
 
-@DisplayName("{{YEAR}} - Day {{DAY}}")
-public class MainTest {
+public class {{CLASS_NAME}}Test {
     @Test
     public void testPart1() {
         var input = InputReader.readLines({{YEAR}}, {{DAY}}, true);
-        var result = Main.solvePart1(input);
+        var result = {{CLASS_NAME}}.solvePart1(input);
 
         System.out.println("Part 1 result: " + result);
         // TODO: Update expected value
@@ -21,7 +19,7 @@ public class MainTest {
     @Test
     public void testPart2() {
         var input = InputReader.readLines({{YEAR}}, {{DAY}}, true);
-        var result = Main.solvePart2(input);
+        var result = {{CLASS_NAME}}.solvePart2(input);
 
         System.out.println("Part 2 result: " + result);
         // TODO: Update expected value

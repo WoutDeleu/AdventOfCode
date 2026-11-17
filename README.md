@@ -37,8 +37,8 @@ Use the **`setup-day.sh`** script to create everything automatically:
 
 This **automatically**:
 - ✅ Creates directory structure (`year2024/Day13/`)
-- ✅ Generates `Main.java` from template
-- ✅ Generates `MainTest.java` from template
+- ✅ Names solution and test files after the puzzle title (e.g. `ClawContraption.java` and `ClawContraptionTest.java`)
+- ✅ Extracts the title with `--fetch`, or asks for it when unavailable
 - ✅ Creates empty `input` files (or fetches your actual input with `--fetch`)
 
 **Time:** ~30 seconds total! No more manual setup.
@@ -71,10 +71,10 @@ This script will:
 ### Running a Solution
 ```bash
 # Use Maven to compile and run
-mvn compile exec:java -Dexec.mainClass="year2024.Day1.Main"
+mvn compile exec:java -Dexec.mainClass="year2024.Day1.HistorianHysteria"
 
 # Run tests
-mvn test -Dtest=year2024.Day1.MainTest
+mvn test -Dtest=year2024.Day1.HistorianHysteriaTest
 
 # Run all tests
 mvn test
@@ -138,14 +138,14 @@ AdventOfCode/
 │   ├── year2023/          # 2023 solutions
 │   └── year2024/          # 2024 solutions
 │       ├── Day1/
-│       │   ├── Main.java      # Solution code
+│       │   ├── HistorianHysteria.java  # Solution code
 │       │   └── input          # Your puzzle input
 │       ├── Day2/
 │       └── ...
 ├── src/test/java/
 │   └── year2024/          # Unit tests
 │       ├── Day1/
-│       │   ├── MainTest.java  # JUnit tests
+│       │   ├── HistorianHysteriaTest.java  # JUnit tests
 │       │   └── input          # Example/test input
 │       └── ...
 ├── Challenges/            # Problem descriptions (markdown)
@@ -160,9 +160,9 @@ AdventOfCode/
 ```
 
 **Each day follows a consistent structure:**
-- **Main.java**: Contains `solvePart1()` and `solvePart2()` methods
+- **Puzzle-title class** (e.g. `HistorianHysteria.java`): Contains `solvePart1()` and `solvePart2()` methods
 - **input**: Your actual puzzle input (fetched from AOC)
-- **MainTest.java**: JUnit tests using example inputs
+- **Matching test class** (e.g. `HistorianHysteriaTest.java`): JUnit tests using example inputs
 - **test/input**: Example input from puzzle description
 
 ---
@@ -238,7 +238,7 @@ package year2024.Day1;
 import utils.InputReader;
 import java.util.List;
 
-public class Main {
+public class HistorianHysteria {
     public static void main(String[] args) {
         var input = InputReader.readLines(2024, 1);
 
@@ -313,30 +313,30 @@ Here's the recommended workflow when a new Advent of Code puzzle is released:
    - Downloads your **personal puzzle input** → `src/main/java/year2024/Day13/input`
    - Extracts **example input** from puzzle → `src/test/java/year2024/Day13/input`
    - Saves puzzle description → `Challenges/2024/Day13/README.md`
-   - Generates `Main.java` and `MainTest.java` from templates
+   - Generates `ClawContraption.java` and `ClawContraptionTest.java` from the puzzle title
 
 2. **Verify example input**
    - Check `src/test/java/year2024/Day13/input` has the correct example
    - Update if needed (some puzzles have multiple examples)
 
 3. **Implement solution**
-   - Edit `src/main/java/year2024/Day13/Main.java`
+   - Edit `src/main/java/year2024/Day13/ClawContraption.java`
    - Implement `solvePart1()` with your solution logic
    - Use utility classes: `ParsingUtils`, `GridUtils`, `MathUtils`
 
 4. **Test with example**
    ```bash
-   mvn test -Dtest=year2024.Day13.MainTest
+   mvn test -Dtest=year2024.Day13.ClawContraptionTest
    ```
 
 5. **Run with real input**
    ```bash
-   mvn exec:java -Dexec.mainClass="year2024.Day13.Main"
+   mvn exec:java -Dexec.mainClass="year2024.Day13.ClawContraption"
    ```
 
 6. **Submit answer and implement Part 2**
    - Implement `solvePart2()` method
-   - Update test expectations in `MainTest.java`
+   - Update test expectations in `ClawContraptionTest.java`
    - Test and run again
 
 ### Development Tips
