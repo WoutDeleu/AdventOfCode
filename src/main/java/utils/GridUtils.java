@@ -6,6 +6,16 @@ import java.util.List;
 /** Utility class for common grid/matrix operations in Advent of Code puzzles */
 public class GridUtils {
 
+  /** Print a 2D array (grid) to console */
+  public static<T>  void printGrid(T[][] grid) {
+    for (T[] row : grid) {
+      for (T c : row) {
+        System.out.print(c);
+      }
+      System.out.println();
+    }
+  }
+
   /** Print a 2D char array (grid) to console */
   public static void printGrid(char[][] grid) {
     for (char[] row : grid) {
@@ -15,6 +25,7 @@ public class GridUtils {
       System.out.println();
     }
   }
+
 
   /** Print a 2D int array (grid) to console */
   public static void printGrid(int[][] grid) {
