@@ -7,7 +7,7 @@ import java.util.List;
 public class GridUtils {
 
   /** Print a 2D array (grid) to console */
-  public static<T>  void printGrid(T[][] grid) {
+  public static <T> void printGrid(T[][] grid) {
     for (T[] row : grid) {
       for (T c : row) {
         System.out.print(c);
@@ -25,7 +25,6 @@ public class GridUtils {
       System.out.println();
     }
   }
-
 
   /** Print a 2D int array (grid) to console */
   public static void printGrid(int[][] grid) {

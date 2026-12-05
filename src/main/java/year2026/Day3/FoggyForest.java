@@ -1,10 +1,9 @@
 package year2026.Day3;
 
 import static utils.GridUtils.inBounds;
-import static utils.GridUtils.printGrid;
 
-import utils.InputReader;
 import java.util.List;
+import utils.InputReader;
 
 public class FoggyForest {
   static void main(String[] args) {
@@ -62,17 +61,17 @@ public class FoggyForest {
         // tree found
         // looking for next one on the line
         for (int x = i; x < map.length; x++) {
-          for (int y = j+1; y < map[0].length; y++) {
+          for (int y = j + 1; y < map[0].length; y++) {
             if (!map[x][y]) {
               continue;
             }
 
             int[] vector = new int[] {x - i, y - j};
 
-            int[] c1 = new int[]{i, j};
-            int[] c2 = new int[]{x, y};
-            int[] c3 = new int[] {i+vector[1], j-vector[0]};
-            int[] c4 = new int[] {c3[0]+vector[0], c3[1]+vector[1]};
+            int[] c1 = new int[] {i, j};
+            int[] c2 = new int[] {x, y};
+            int[] c3 = new int[] {i + vector[1], j - vector[0]};
+            int[] c4 = new int[] {c3[0] + vector[0], c3[1] + vector[1]};
 
             if (!inBounds(c3[0], c3[1], map.length, map[0].length)
                 || !inBounds(c4[0], c4[1], map.length, map[0].length)) {

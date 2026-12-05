@@ -2,10 +2,10 @@ package year2026.Day1;
 
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
 import utils.InputReader;
-import java.util.List;
 
 public class DustyShed {
   public static void main(String[] args) {
@@ -26,15 +26,15 @@ public class DustyShed {
     int v2 = sortedEntries.get(1).getKey();
     int v3 = sortedEntries.get(2).getKey();
 
-      return (long) v1 * v2 * v3;
+    return (long) v1 * v2 * v3;
   }
 
   static long solvePart2(int[] ids) {
     var sortedEntries = sortListBasedOnOccurrence(ids);
 
-    int v1 = sortedEntries.get(sortedEntries.size()-1).getKey();
-    int v2 = sortedEntries.get(sortedEntries.size()-2).getKey();
-    int v3 = sortedEntries.get(sortedEntries.size()-3).getKey();
+    int v1 = sortedEntries.get(sortedEntries.size() - 1).getKey();
+    int v2 = sortedEntries.get(sortedEntries.size() - 2).getKey();
+    int v3 = sortedEntries.get(sortedEntries.size() - 3).getKey();
 
     return (long) v1 * v2 * v3;
   }
